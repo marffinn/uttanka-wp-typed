@@ -1,0 +1,70 @@
+/* Typed.js Shortcodes — cursor + fade helpers */
+
+.tjs-typed {
+	display: inline;
+}
+
+.tjs-strings {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Blinking cursor */
+.typed-cursor {
+	opacity: 1;
+	margin-left: 0.05em;
+	animation: tjs-blink 0.7s infinite;
+}
+
+@keyframes tjs-blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0; }
+}
+
+.typed-cursor.typed-cursor--blink {
+	animation: tjs-blink 0.7s infinite;
+}
+
+/* Fade-out mode */
+.typed-fade-out {
+	opacity: 0;
+	transition: opacity 0.35s ease;
+}
+
+/* Terminal preset styling */
+.tjs-terminal {
+	display: block;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 0.95em;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	background: #0d1117;
+	color: #e6edf3;
+	padding: 1rem 1.15rem;
+	border-radius: 8px;
+	min-height: 4.5em;
+}
+
+.tjs-terminal .typed-cursor {
+	color: #3fb950;
+}
+
+/* Input placeholder mode */
+.tjs-input {
+	min-width: 16em;
+}
+
+/* Reduced motion: show first string statically */
+@media (prefers-reduced-motion: reduce) {
+	.typed-cursor {
+		animation: none;
+		opacity: 1;
+	}
+}
